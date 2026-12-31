@@ -8,6 +8,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PKG=sys.argv[1]
 import re,base64,glob
 files=[f'{ROOT}/index.html']+sorted(glob.glob(f'{ROOT}/src/game/*.js')+glob.glob(f'{ROOT}/src/levels/*.js')+glob.glob(f'{ROOT}/styles/*.css'))
 src=''.join(open(f,encoding='utf-8').read() for f in files)
+src=re.sub(r'/\*.*?\*/|(?<!:)//[^\n]*','',src,flags=re.S)  # コメントの文字は画面に出ない
 chars=''.join(sorted(set(c for c in src if ord(c)>=32)))+''.join(chr(i) for i in range(32,127))+'ー―・、。「」'
 css='/* Zen Maru Gothic (SIL Open Font License 1.1, Yoshimichi Ohira) を、使う文字だけに絞って埋め込み */\n'
 from fontTools.ttLib import TTFont
