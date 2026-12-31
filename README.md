@@ -47,4 +47,6 @@ npm test    # 全ステージの自動プレイ検証（Node.js 20 以上）
 
 ## ライセンス
 
+コードは [MIT License](LICENSE) です。
+
 埋め込みフォント Zen Maru Gothic は SIL Open Font License 1.1 です（`licenses/ZenMaruGothic-OFL.txt`）。

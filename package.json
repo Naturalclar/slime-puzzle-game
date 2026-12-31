@@ -2,6 +2,7 @@
   "name": "slime-puzzle-game",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "ぬるり — 流体スライムのパズルゲーム",
   "scripts": {
     "start": "python3 -m http.server 8000",
