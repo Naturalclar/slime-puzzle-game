@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ぬるり</title>
+<meta name="claude:search" content="ぬるり（Nururi）は、本物の流体シミュレーションでできたスライムが主人公のパズルゲーム。這う・はねる・とける・体の一部を吐く、の四つの動きで、光の差す竪穴の泉（セノーテ）を十のステージにわたって降りていく。洞窟に緑の透明なスライムと水が流れる、絵本のような横から見た画面。Slime fluid physics puzzle platformer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 class="sr">ぬるり — 流体スライムのパズルゲーム</h1>
+<div id="stage">
+<canvas id="view" aria-label="ゲーム画面"></canvas>
+<p id="boot">水脈をたどっています</p>
+<p id="nogl" hidden>このゲームには WebGL2 が必要です。別のブラウザか、新しい端末でひらいてください。</p>
+
+<section id="hud" hidden>
+  <header><p class="st"><b id="no"></b><span id="name"></span><small id="depth"></small></p>
+  <div class="vol" role="img" aria-label="からだの量"><span>からだ</span><div class="tube"><i id="fill"></i><i id="give"></i><div id="marks"></div></div></div>
+  <nav><button id="bre" aria-label="やりなおす" title="やりなおす (R)"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4v4.5h4.5"/></svg></button><button id="bmap" aria-label="ステージ一覧" title="ステージ一覧 (Esc)"><svg viewBox="0 0 24 24"><path d="M5 6h14M8 12h8M10.500 18h3"/></svg></button><button class="snd" aria-label="音を消す"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6l-4.500 4z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button></nav></header>
+  <p id="need"><b></b><span></span></p>
+  <p id="hint" role="status"></p>
+</section>
+
+<section id="title" hidden>
+  <div class="menu"><button id="cont" class="big" hidden>つづきから</button><button id="start" class="big">はじめる</button><button id="tomap">ステージ</button></div>
+  <p class="how kb"><span><kbd>←</kbd><kbd>→</kbd> あるく</span><span><kbd>Space</kbd> はねる</span><span><kbd>↓</kbd> とける</span><span><kbd>クリック</kbd> 体を飛ばす</span></p>
+  <p class="how tc"><span>左のボタンであるく</span><span>右のボタンではねる・とける</span><span>画面を押して体を飛ばす</span></p>
+  <button class="snd corner" aria-label="音を消す"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6l-4.500 4z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+</section>
+
+<section id="clear" hidden><h2 id="cname"></h2><div id="cleaf"></div><p class="num"><b id="cvol"></b><span>/ <i id="ctot"></i> 届けた</span></p><p id="cnote"></p><div class="row"><button id="next" class="big">さらに下へ</button><button id="again">もういちど</button></div></section>
+
+<section id="map" hidden><div class="in"><h2>竪穴</h2><ol id="shaft"></ol><div class="row"><button id="mapback" class="big">もどる</button><button id="maptitle">題字へ</button></div></div></section>
+
+<section id="end" hidden><h2>ひかりの底に、着いた。</h2><p>ちぎれて、とけて、また集まって。<br>ひとしずくは、みんなのいる泉になりました。</p><dl><div><dt>あつめたしずく</dt><dd id="endleaf"></dd></div><div><dt>届けたからだ</dt><dd id="endvol"></dd></div></dl><button id="endback" class="big">地上へもどる</button></section>
+</div>
+<div id="pad" aria-label="操作ボタン"><div><button data-k="l" aria-label="左へ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-k="r" aria-label="右へ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div><button data-k="m" class="t">とける</button><button data-k="j" class="t">はねる</button></div></div>
+<script src="sim.js"></script>
+<script src="levels.js"></script>
+<script src="shaders.js"></script>
+<script src="render.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
