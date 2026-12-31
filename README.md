@@ -2,6 +2,8 @@
 
 流体シミュレーションでできたスライムが主人公の、ブラウザで遊べるパズルゲームです。光の差す竪穴の泉を、十の層にわたって降りていきます。
 
+**https://smashcat.dev/slime-puzzle-game/** で遊べます。
+
 WebGL2 に対応したブラウザが必要です。依存ライブラリもビルドもありません。
 
 ## 遊び方
@@ -38,6 +40,8 @@ npm test    # 全ステージの自動プレイ検証（Node.js 20 以上）
 | `font.css` | 使う文字だけに絞った埋め込みフォント |
 | `test/` | 自動プレイ検証 |
 | `tools/build_font.py` | `font.css` の再生成。画面の文字を変えたら実行する |
+| `ogp.jpg` / `icon.svg` / `apple-touch-icon.png` | 共有用の画像とアイコン |
+| `tools/build_ogp.py` | 上の画像の再生成。題字の画面や `icon.svg` を変えたら実行する |
 
 流体は、粒子法の二重密度緩和（Clavet, Beaudoin, Poulin, *Particle-based Viscoelastic Fluid Simulation*, 2005）を土台に、固まった体の弾力をシェイプマッチングで加えています。
 
