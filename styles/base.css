@@ -1,0 +1,125 @@
+/* 竪穴の夜は一枚の絵なので、配色は明暗テーマによらず固定 */
+:root {
+  color-scheme: dark;
+  --lime: #b9ee4a;
+  --gold: #ffcf6b;
+  --ink: #eef5e6;
+  --dim: #a9c0b2;
+  --deep: #050f0d;
+  --font: 'Nururi', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font: 500 16px/1.6 var(--font);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+#stage {
+  position: absolute;
+  inset: 0;
+}
+#stage.pad {
+  bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+[data-screen='title'] canvas {
+  cursor: grab;
+}
+#boot,
+#nogl {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 2em;
+  text-align: center;
+  color: var(--dim);
+}
+#nogl {
+  padding: 0 24px;
+  height: 4em;
+}
+button {
+  font: 700 17px/1 var(--font);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  cursor: pointer;
+  border-radius: 22px;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+button:hover {
+  color: var(--lime);
+}
+.big {
+  min-height: 58px;
+  padding: 0 38px;
+  font-size: 21px;
+  font-weight: 900;
+  color: #0c2408;
+  border-radius: 30px 27px 31px 26px/28px 31px 27px 30px;
+  background: radial-gradient(120% 90% at 50% 112%, #eaff9a 0, #b6ec3f 38%, #5fbf23 100%);
+  box-shadow:
+    inset 0 3px 1px -1px #f4ffd8cc,
+    inset 0 -7px 12px -6px #2d7a14aa,
+    0 10px 26px -8px #7dda2a88;
+  transition: transform 0.16s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+.big:hover {
+  color: #0c2408;
+  transform: scale(1.05, 0.965);
+}
+.big:active {
+  transform: scale(1.09, 0.88);
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+kbd {
+  display: inline-block;
+  font: 700 13px/1 var(--font);
+  padding: 5px 9px 6px;
+  margin-right: 5px;
+  border-radius: 8px;
+  color: #10240e;
+  background: #d9f2a3;
+  box-shadow: 0 2px 0 #6f9a3a;
+}

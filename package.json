@@ -2,10 +2,12 @@
   "name": "slime-puzzle-game",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "description": "ぬるり — 流体スライムのパズルゲーム",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test"
+    "test": "node --test test/stages.test.js",
+    "format": "npx --yes prettier@3.6.2 --write ."
   }
 }

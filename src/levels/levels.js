@@ -1,10 +1,11 @@
 /* ぬるり — ステージ定義（座標は 1280×720 のワールド単位、y は下向き）
  * n: 粒子数＝からだの量。start 240 が標準。leaf: [1枚,2枚,3枚] に必要な、器に届けた量。 */
-(function (root) {
-'use strict';
+/* 天井と床の外枠を閉じる */
 const ceil = p => [[-60, -100], ...p, [1340, -100]];
 const floor = p => [[-60, 820], ...p, [1340, 820]];
-const LEVELS = [
+
+// prettier-ignore
+export const LEVELS = [
 { name: 'はじまりの雫', bg: [1.15, 1, 0], depth: 4, mood: 0,
   start: { x: 170, y: 90, n: 240 },
   solids: [ceil([[-60, 130], [40, 120], [92, 96], [104, -100], [236, -100], [250, 92], [330, 120], [520, 96], [700, 118], [860, 90], [1010, 120], [1160, 108], [1230, 170], [1340, 200]]),
@@ -150,6 +151,3 @@ const LEVELS = [
   drain: { x: 740, y: 520, w: 66, need: 380 }, leaf: [380, 440, 480],
   hints: [{ x: 60, w: 460, y: 205, k: 'none', s: 'みんなで、かえろう' }, { x: 280, w: 280, y: 500, k: 'none', s: 'みなそこを、くぐったさきにも' }] }
 ];
-const API = { LEVELS };
-if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.NURURI = Object.assign(root.NURURI || {}, API);
-})(typeof self !== 'undefined' ? self : this);

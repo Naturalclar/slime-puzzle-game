@@ -1,0 +1,141 @@
+/* タッチの操作ボタンと、画面の大きさ・動きの設定への対応 */
+#pad {
+  position: absolute;
+  inset: auto 0 0;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.touch[data-screen='play'] #pad {
+  display: flex;
+}
+#pad div {
+  display: flex;
+  gap: 12px;
+}
+#pad button {
+  pointer-events: auto;
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border-radius: 50%;
+  background: #0a231bb0;
+  box-shadow: inset 0 0 0 2px #cfe8c04d;
+  touch-action: none;
+  font-size: 15px;
+}
+#pad button.dn {
+  background: #8fdc3add;
+  color: #0c2408;
+  transform: scale(0.94);
+}
+#pad svg {
+  width: 34px;
+  height: 34px;
+}
+#pad button:first-child.t {
+  margin-top: 20px;
+}
+#stage.pad + #pad {
+  height: calc(150px + env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  background: #071a15;
+}
+.touch[data-screen='play'] #hint {
+  bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+.touch[data-screen='play'] .pad #hint {
+  bottom: 14px;
+}
+
+@media (max-width: 720px) {
+  #hud header {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 26px 14px;
+  }
+  .vol {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .tube {
+    width: min(56vw, 240px);
+    height: 14px;
+  }
+  .st {
+    font-size: 16px;
+    gap: 7px;
+  }
+  #hint {
+    font-size: 16px;
+    white-space: normal;
+    width: max-content;
+    max-width: 88vw;
+    text-align: center;
+  }
+  #title .menu {
+    bottom: 12.5%;
+  }
+  .how {
+    font-size: 14px;
+    gap: 2px 18px;
+  }
+  #cleaf span {
+    width: 66px;
+  }
+  #shaft button {
+    grid-template-columns: 52px 1fr auto;
+    gap: 10px;
+    padding-right: 6px;
+  }
+  #shaft svg {
+    width: 21px;
+  }
+  #shaft span {
+    font-size: 17px;
+  }
+}
+@media (max-height: 480px) {
+  .touch[data-screen='play'] #hint {
+    bottom: auto;
+    top: 76px;
+    font-size: 15px;
+    padding: 6px 16px 7px;
+  }
+  #title .menu {
+    bottom: 20%;
+  }
+  .how {
+    bottom: 3%;
+    font-size: 13px;
+  }
+  .big {
+    min-height: 46px;
+    font-size: 18px;
+  }
+  #pad button {
+    width: 64px;
+    height: 64px;
+  }
+  #cleaf span {
+    width: 54px;
+  }
+  #clear,
+  #end {
+    gap: 6px;
+  }
+  .num b {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+}
